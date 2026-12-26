@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.livephotopro.pairing-check</string>
+	<key>category</key>
+	<string>Tools</string>
+	<key>connections</key>
+	<dict>
+		<key>9FB1FCF6-CCA4-4380-B8DB-EB0AD6DD90BF</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>BAA6ADEE-C4EA-4077-8EB8-E09566AB25BF</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>3702BDD3-E8FC-4C2A-89C4-5F54C874713A</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string>Open video to Live Photo converter</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Jimmy</string>
+	<key>description</key>
+	<string>Check whether a still image and a movie will pair as one Apple Live Photo (content identifier match). Fully local.</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Live Photo Pairing Check</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>livephoto</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Checking pairing…</string>
+				<key>script</key>
+				<string>/usr/bin/python3 pairing.py "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>still-path movie-path — e.g. ~/Desktop/IMG_0001.HEIC ~/Desktop/IMG_0001.MOV</string>
+				<key>title</key>
+				<string>Live Photo Pairing Check</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>9FB1FCF6-CCA4-4380-B8DB-EB0AD6DD90BF</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>autopaste</key>
+				<false/>
+				<key>clipboardtext</key>
+				<string>{query}</string>
+				<key>transient</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>BAA6ADEE-C4EA-4077-8EB8-E09566AB25BF</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>browser</key>
+				<string></string>
+				<key>spaces</key>
+				<string></string>
+				<key>url</key>
+				<string>https://livephotopro.com/video-to-live-photo</string>
+				<key>utf8</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openurl</string>
+			<key>uid</key>
+			<string>3702BDD3-E8FC-4C2A-89C4-5F54C874713A</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>Type `livephoto &lt;still-path&gt; &lt;movie-path&gt;` (drag the two files into Alfred or paste their paths).
+
+The workflow reads the Apple content identifier from both files locally — XMP ContentIdentifier in the still (HEIC/JPG) and com.apple.quicktime.content.identifier in the movie (MOV) — and tells you whether they match, i.e. whether Photos will import them as one Live Photo or as a separate photo + video.
+
+Enter copies the result; Cmd+Enter opens the free in-browser video-to-Live-Photo converter at https://livephotopro.com/video-to-live-photo (conversion happens locally in your browser; files are not uploaded). Note: a single static photo cannot be turned into a playing Live Photo — you need a video or the original paired movie.
+
+Made by Jimmy (livephotopro.com). MIT license. No network access, no data leaves your Mac.</string>
+	<key>uidata</key>
+	<dict>
+		<key>3702BDD3-E8FC-4C2A-89C4-5F54C874713A</key>
+		<dict>
+			<key>xpos</key>
+			<integer>340</integer>
+			<key>ypos</key>
+			<integer>160</integer>
+		</dict>
+		<key>9FB1FCF6-CCA4-4380-B8DB-EB0AD6DD90BF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>60</integer>
+			<key>ypos</key>
+			<integer>60</integer>
+		</dict>
+		<key>BAA6ADEE-C4EA-4077-8EB8-E09566AB25BF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>340</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+	</dict>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>webaddress</key>
+	<string>https://livephotopro.com/video-to-live-photo</string>
+</dict>
+</plist>
